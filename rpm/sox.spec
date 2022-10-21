@@ -88,6 +88,7 @@ Requires(postun): /sbin/ldconfig
 # << build pre
 
 %reconfigure --disable-static \
+    --disable-stack-protector \
     --with-distro="Sailfish OS (%{vendor})" \
     --without-ladspa \
     --without-alsa \
