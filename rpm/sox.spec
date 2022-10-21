@@ -7,6 +7,7 @@ Name:       sox
 
 # >> macros
 # << macros
+%define soname 3
 
 Summary:    the Swiss Army knife of sound processing programs
 Version:    14.4.2
@@ -67,13 +68,13 @@ Requires:   %{name} = %{version}-%{release}
 %description devel
 %{summary}.
 
-%package libs
+%package -n lib%{name}%{soname}
 Summary:    Libraries for %{name}
 Requires:   %{name} = %{version}-%{release}
 Requires(post): /sbin/ldconfig
 Requires(postun): /sbin/ldconfig
 
-%description libs
+%description -n lib%{name}%{soname}
 %{summary}.
 
 %prep
@@ -107,9 +108,9 @@ Requires(postun): /sbin/ldconfig
 rm -rf %{buildroot}%{_mandir}
 # << install post
 
-%post libs -p /sbin/ldconfig
+%post -n lib%{name}%{soname} -p /sbin/ldconfig
 
-%postun libs -p /sbin/ldconfig
+%postun -n lib%{name}%{soname} -p /sbin/ldconfig
 
 %files
 %license LICENSE.GPL
@@ -126,7 +127,7 @@ rm -rf %{buildroot}%{_mandir}
 # >> files devel
 # << files devel
 
-%files libs
+%files -n lib%{name}%{soname}
 %{_libdir}/*.so.*
-# >> files libs
-# << files libs
+# >> files lib%{name}%{soname}
+# << files lib%{name}%{soname}

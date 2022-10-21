@@ -35,6 +35,8 @@ Description: |
     %endif
 
 SetupOptions: -q -n %{name}-%{version}/upstream
+Macros:
+  - 'soname;3'
 #Requires:
 PkgBR:
   - autoconf
@@ -110,7 +112,8 @@ SubPackages:
         - '%{_includedir}/*.h'
         - '%{_mandir}/man3/*'
 
-    - Name:  libs
+    - Name:  lib%{name}%{soname}
+      AsWholeName: true
       Summary: Libraries for %{name}
       Files:
         - '%{_libdir}/*.so.*'
