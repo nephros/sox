@@ -42,15 +42,14 @@ RpmLintIgnore:
   - 'desktopfile-without-binary'
   - 'explicit-lib-dependency'
 Macros:
-  - 'soname;3'
-#  - |
-#    spectacle_bug; hack_fix
-#    # Spectacular spectacle hack:
-#    #   abuse Macros to work around the Macro-deleting bug in 0.32
-#    #   also, add a conditional dep:
-#    %if 0%{?sailfishos_version} >= 30400
-#    BuildRequires: some-package
-#    %endif
+  # Spectacular spectacle hack:
+  #   abuse Macros to work around the Macro-deleting bug in 0.32
+  - |
+    soname;3
+    %bcond_with docs
+    %if %{with docs}
+    BuildRequires: bzip2
+    %endif
 #Patches:
 #  - 'baz'
 #Requires:
@@ -59,8 +58,7 @@ PkgBR:
   - libtool
   - libtool-ltdl
   - libtool-ltdl-devel
-  - file-devel # for magic support
-  - bzip2 # for man page compression
+  # file-devel # for magic support
 PkgConfigBR:
   # alsa
   - flac
@@ -69,6 +67,7 @@ PkgConfigBR:
   # libavcodec          # ffmpeg support has been
   # libavformat         # removed in the current version
   # libavutil           # 14.4.2
+  - libmagic
   - libpng
   - libpulse
   - libpulse-simple
@@ -140,6 +139,7 @@ SubPackages:
         - '%{_libdir}/*.so.*'
         # '%{_libdir}/sox/*.so' # only with dyn enabled
 
+    # doc must come last, so we can sneakily becond_with it out
     - Name:  doc
       Summary: Documentation for %{name}
       Group: Documentation
