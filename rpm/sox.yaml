@@ -2,7 +2,6 @@ Name: sox
 Summary: the Swiss Army knife of sound processing programs
 Version: 14.4.2
 Release: 0
-Group: Applications
 License: GPLv2+ and LGPLv2+
 URL: https://sox.sourceforge.net
 SCM: https://git.code.sf.net/p/sox/code sox-code
@@ -35,12 +34,6 @@ Description: |
     %endif
 
 SetupOptions: -q -n %{name}-%{version}/upstream
-RpmLintIgnore:
-  - 'summary-too-long'
-  - 'no-changelogname-tag'
-  - 'invalid-url'
-  - 'desktopfile-without-binary'
-  - 'explicit-lib-dependency'
 #Macros:
 #  - 'foo;bar'
 #  - |
@@ -59,8 +52,21 @@ PkgBR:
   - libtool
   - libtool-ltdl
   - libtool-ltdl-devel
-  - file-devel # for magic support
+  # file-devel # for magic support
 PkgConfigBR:
+  - libmagic
+  - flac
+  - flac++
+  - id3tag
+  - libpng
+  - libpulse
+  - libpulse-simple
+  - ogg
+  - opus
+  - sndfile
+  - vorbis
+  - vorbisenc
+  - vorbisfile
   # alsa
   - flac
   - flac++
@@ -123,7 +129,6 @@ Files:
 SubPackages:
     - Name:  devel
       Summary: Development files for %{name}
-      Group: Development/Libraries
       Files:
         - '%{_libdir}/*.so'
         - '%{_libdir}/*/*.pc'
@@ -132,15 +137,13 @@ SubPackages:
 
     - Name:  libs
       Summary: Libraries for %{name}
-      Group: Development/Libraries
       Files:
         - '%{_libdir}/*.so.*'
         # '%{_libdir}/sox/*.so' # only with dyn enabled
 
-    - Name:  doc
-      Summary: Documentation for %{name}
-      Group: Documentation
-      Files:
-        - '%doc AUTHORS COPYING ChangeLog NEWS README.sh src/monkey.wav'
-        - '%{_mandir}/man1/*'
-        - '%{_mandir}/man7/*'
+#    - Name:  doc
+#      Summary: Documentation for %{name}
+#      Files:
+#        - '%doc AUTHORS COPYING ChangeLog NEWS README.sh src/monkey.wav'
+#        - '%{_mandir}/man1/*'
+#        - '%{_mandir}/man7/*'
