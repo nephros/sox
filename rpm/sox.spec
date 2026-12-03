@@ -15,22 +15,10 @@ License:    GPLv2+ and LGPLv2+
 URL:        https://sox.sourceforge.net
 Source0:    %{name}-%{version}.tar.gz
 Source100:  sox.yaml
+BuildRequires:  pkgconfig(flac)
+BuildRequires:  pkgconfig(flac++)
+BuildRequires:  pkgconfig(id3tag)
 BuildRequires:  pkgconfig(libmagic)
-BuildRequires:  pkgconfig(flac)
-BuildRequires:  pkgconfig(flac++)
-BuildRequires:  pkgconfig(id3tag)
-BuildRequires:  pkgconfig(libpng)
-BuildRequires:  pkgconfig(libpulse)
-BuildRequires:  pkgconfig(libpulse-simple)
-BuildRequires:  pkgconfig(ogg)
-BuildRequires:  pkgconfig(opus)
-BuildRequires:  pkgconfig(sndfile)
-BuildRequires:  pkgconfig(vorbis)
-BuildRequires:  pkgconfig(vorbisenc)
-BuildRequires:  pkgconfig(vorbisfile)
-BuildRequires:  pkgconfig(flac)
-BuildRequires:  pkgconfig(flac++)
-BuildRequires:  pkgconfig(id3tag)
 BuildRequires:  pkgconfig(libpng)
 BuildRequires:  pkgconfig(libpulse)
 BuildRequires:  pkgconfig(libpulse-simple)
@@ -52,22 +40,21 @@ formats of computer audio files in to other formats. It can also apply
 various effects to these sound files, and, as an added bonus, SoX can play
 and record audio files on most platforms.
 
-%if "%{?vendor}" == "chum"
-PackageName: Template Application
+%if 0%{_chum}
+PackageName: SoX
 Type: console-application
-DeveloperName: Peter G.
-DeveloperLogin: nephros
 PackagerName: nephros
 Categories:
  - Media
  - Audio
  - Utility
 Custom:
+  PackagingRepo: https://github.com/nephros/sox
   Repo: %{url}
-Icon: %{url}/sox-logo.png
+PackageIcon: %{url}/sox-logo.png
 Screenshots:
  - %{url}/screenshot1.png
-Url:
+Links:
   Homepage: %{url}
   Help: %{url}/Docs/Documentation
 %endif
