@@ -41,7 +41,7 @@ formats of computer audio files in to other formats. It can also apply
 various effects to these sound files, and, as an added bonus, SoX can play
 and record audio files on most platforms.
 
-%if 0%{_chum}
+%if 0%{?_chum}
 PackageName: SoX
 Type: console-application
 PackagerName: nephros
