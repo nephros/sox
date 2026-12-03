@@ -43,7 +43,7 @@ PkgBR:
   - libtool
   - libtool-ltdl
   - libtool-ltdl-devel
-  # file-devel # for magic support
+  - (file-devel or pkgconfig(libmagic) )
 PkgConfigBR:
   # alsa
   # libavcodec          # ffmpeg support has been
@@ -52,7 +52,6 @@ PkgConfigBR:
   - flac
   - flac++
   - id3tag
-  - libmagic
   - libpng
   - libpulse
   - libpulse-simple

@@ -19,7 +19,6 @@ Source100:  sox.yaml
 BuildRequires:  pkgconfig(flac)
 BuildRequires:  pkgconfig(flac++)
 BuildRequires:  pkgconfig(id3tag)
-BuildRequires:  pkgconfig(libmagic)
 BuildRequires:  pkgconfig(libpng)
 BuildRequires:  pkgconfig(libpulse)
 BuildRequires:  pkgconfig(libpulse-simple)
@@ -34,6 +33,7 @@ BuildRequires:  autoconf
 BuildRequires:  libtool
 BuildRequires:  libtool-ltdl
 BuildRequires:  libtool-ltdl-devel
+BuildRequires:  (file-devel or pkgconfig(libmagic) )
 
 %description
 SoX is a cross-platform command line utility that can convert various
