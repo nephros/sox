@@ -124,7 +124,6 @@ rm -rf %{buildroot}%{_mandir}
 %{_libdir}/*.so
 %{_libdir}/*/*.pc
 %{_includedir}/*.h
-%{_mandir}/man3/*
 # >> files devel
 # << files devel
 

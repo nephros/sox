@@ -111,7 +111,6 @@ SubPackages:
         - '%{_libdir}/*.so'
         - '%{_libdir}/*/*.pc'
         - '%{_includedir}/*.h'
-        - '%{_mandir}/man3/*'
 
     - Name:  lib%{name}%{soname}
       AsWholeName: true
